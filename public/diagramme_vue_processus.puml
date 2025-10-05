@@ -1,0 +1,42 @@
+@startuml
+title Diagramme de séquence - Programme test5
+
+actor Utilisateur
+
+Utilisateur -> test5.py : Exécuter le programme
+
+activate test5.py
+
+test5.py -> Graph : Créer une instance de Graph avec la grille
+
+activate Graph
+Graph --> Node : Créer une instance de Node pour chaque case de la grille
+
+activate Node
+Note right of Node : Initialisation des attributs du nœud depuis la grille
+
+Node --> Graph : Renvoyer l'instance de Node créée
+
+deactivate Node
+
+Graph -> Graph : Construire le graphe à partir de la grille
+
+Graph --> test5.py : Renvoyer l'instance de Graph créée
+
+deactivate Graph
+
+test5.py -> Graph : Appeler la méthode a_star()
+
+activate Graph
+
+Graph -> Graph : Trouver un chemin de la case initiale à une case finale en utilisant l'algorithme A*
+
+Graph --> test5.py : Renvoyer le résultat de la recherche du chemin
+
+deactivate Graph
+
+test5.py -> Utilisateur : Afficher le résultat du chemin trouvé
+
+deactivate test5.py
+
+@enduml

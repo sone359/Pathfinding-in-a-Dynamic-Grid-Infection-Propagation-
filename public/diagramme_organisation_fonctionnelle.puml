@@ -1,0 +1,83 @@
+@startuml
+
+package "collections" {
+    class "deque"
+}
+
+package heapq {}
+
+package "typing" {
+    class "List"
+    class "Dict"
+}
+
+package sys {}
+
+package "test5" {
+    class "Graph"
+    class "Node"
+
+    class "Graph" {
+        - nodes: dict
+        - character_case: Node
+        - end_cases: dict
+        - _step: int
+        - _max_step: int
+        - _max_lat: int
+        - _max_long: int
+        + __init__(grid: str)
+        + _build_graph(grid: str): None
+        + convert_to_grid(known: List[Node] = None, traveled: List[Node] = None): str
+        + show(known: List[Node] = None, traveled: List[Node] = None, call: List[int] = [0]): None
+        + propagate(): None
+        + end_step(): None
+        + manhattan(node: Node): int
+        + a_star(type_heuristic: str = "manhattan", debug: bool = False): bool
+    }
+
+    class "Node" {
+        - lat: int
+        - long: int
+        - state: List[str]
+        - neighbors: Dict[Node, str]
+        - cost: int
+        - total_cost : int
+        - step: int
+        - parent: Node
+        __
+        + __init__(lat: int, long: int, initial_state: str): None
+        + append_state(state: str, step: int): None
+        + propagate(step: int): None
+        + valid_successors(step: int): List[Node]
+        .. Méthodes de comparaison ..
+        + __lt__(other: Node): bool
+        + __gt__(other: Node): bool
+        + __le__(other: Node): bool
+        + __ge__(other: Node): bool
+        .. Getters ..
+        + lat(): int
+        + long(): int
+        + state(): List[str]
+        + neighbors(): Dict[Node, str]
+        + cost(): int
+        + total_cost(): int
+        + step(): int
+        + parent(): Node
+        .. Setters ..
+        + neighbors(neighbors_dict: Dict[Node, str]): None
+        + cost(cost: int): None
+        + total_cost(total_cost: int): None
+        + step(step: int): None
+        + parent(parent: Node): None
+    }
+}
+
+Graph *-- Node
+Node o-- Node
+
+typing -- test5
+sys -- test5
+heapq -- Graph
+deque -- Graph
+
+@enduml
